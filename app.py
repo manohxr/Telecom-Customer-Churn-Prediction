@@ -5,10 +5,8 @@ import pickle
 
 app = Flask(__name__)
 
-# Load model
 model = pickle.load(open("customer_churn_prediction_model.sav", "rb"))
 
-# Load feature columns
 model_columns = pickle.load(open("model_columns.pkl", "rb"))
 
 @app.route("/")
@@ -22,7 +20,6 @@ def predict():
 
     df = pd.DataFrame([data])
 
-    # Create tenure group
     tenure = df.loc[0, "tenure"]
 
     if tenure <= 12:
@@ -51,7 +48,7 @@ def predict():
 
     prediction = model.predict(df)[0]
 
-    result = "Likely to Churn" if prediction == 1 else "Not Likely to Churn"
+    result = "Customer is likely to Churn" if prediction == 1 else "Customer is not likely to Churn"
 
     return jsonify({"prediction": result})
 

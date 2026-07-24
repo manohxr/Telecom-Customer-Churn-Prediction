@@ -1,169 +1,277 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Customer Churn Prediction</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-<div class="container">
+    <div class="page">
+        <header class="hero">
 
-<h1>Customer Churn Prediction</h1>
+            <h1>Customer Churn Prediction</h1>
 
-<form id="predictionForm">
+            <p>
+                Predict whether a customer is likely to churn using a Machine
+                Learning model trained on Telecom customer data.
+            </p>
 
-<label>Gender</label>
+        </header>
 
-<select id="gender">
-<option>Male</option>
-<option>Female</option>
-</select>
+        <div class="main-grid">
 
-<label>Senior Citizen</label>
+            <div class="form-container">
 
-<select id="SeniorCitizen">
-<option value="0">No</option>
-<option value="1">Yes</option>
-</select>
+                <form id="predictionForm">
 
-<label>Partner</label>
+                    <div class="card">
 
-<select id="Partner">
-<option>Yes</option>
-<option>No</option>
-</select>
+                        <h2>
+                            <i class="fa-solid fa-user"></i>
+                            Customer Information
+                        </h2>
 
-<label>Dependents</label>
+                        <label>Gender</label>
+                        <select id="gender">
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
 
-<select id="Dependents">
-<option>Yes</option>
-<option>No</option>
-</select>
+                        <label>Senior Citizen</label>
+                        <select id="SeniorCitizen">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
 
-<label>Tenure</label>
+                        <label>Partner</label>
+                        <select id="Partner">
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
 
-<input type="number" id="tenure">
+                        <label>Dependents</label>
+                        <select id="Dependents">
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
 
-<label>Phone Service</label>
+                        <label>Tenure (Months)</label>
+                        <input type="number" id="tenure">
 
-<select id="PhoneService">
-<option>Yes</option>
-<option>No</option>
-</select>
+                    </div>
 
-<label>Multiple Lines</label>
+                    <div class="card">
 
-<select id="MultipleLines">
-<option>Yes</option>
-<option>No</option>
-<option>No phone service</option>
-</select>
+                        <h2>
+                            <i class="fa-solid fa-wifi"></i>
+                            Services
+                        </h2>
 
-<label>Internet Service</label>
+                        <label>Phone Service</label>
+                        <select id="PhoneService">
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
 
-<select id="InternetService">
-<option>DSL</option>
-<option>Fiber optic</option>
-<option>No</option>
-</select>
+                        <label>Multiple Lines</label>
+                        <select id="MultipleLines">
+                            <option>Yes</option>
+                            <option>No</option>
+                            <option>No phone service</option>
+                        </select>
 
-<label>Online Security</label>
+                        <label>Internet Service</label>
+                        <select id="InternetService">
+                            <option>DSL</option>
+                            <option>Fiber optic</option>
+                            <option>No</option>
+                        </select>
 
-<select id="OnlineSecurity">
-<option>Yes</option>
-<option>No</option>
-<option>No internet service</option>
-</select>
+                        <label>Online Security</label>
+                        <select id="OnlineSecurity">
+                            <option>Yes</option>
+                            <option>No</option>
+                            <option>No internet service</option>
+                        </select>
 
-<label>Online Backup</label>
+                        <label>Online Backup</label>
+                        <select id="OnlineBackup">
+                            <option>Yes</option>
+                            <option>No</option>
+                            <option>No internet service</option>
+                        </select>
 
-<select id="OnlineBackup">
-<option>Yes</option>
-<option>No</option>
-<option>No internet service</option>
-</select>
+                        <label>Device Protection</label>
+                        <select id="DeviceProtection">
+                            <option>Yes</option>
+                            <option>No</option>
+                            <option>No internet service</option>
+                        </select>
 
-<label>Device Protection</label>
+                        <label>Tech Support</label>
+                        <select id="TechSupport">
+                            <option>Yes</option>
+                            <option>No</option>
+                            <option>No internet service</option>
+                        </select>
 
-<select id="DeviceProtection">
-<option>Yes</option>
-<option>No</option>
-<option>No internet service</option>
-</select>
+                        <label>Streaming TV</label>
+                        <select id="StreamingTV">
+                            <option>Yes</option>
+                            <option>No</option>
+                            <option>No internet service</option>
+                        </select>
 
-<label>Tech Support</label>
+                        <label>Streaming Movies</label>
+                        <select id="StreamingMovies">
+                            <option>Yes</option>
+                            <option>No</option>
+                            <option>No internet service</option>
+                        </select>
 
-<select id="TechSupport">
-<option>Yes</option>
-<option>No</option>
-<option>No internet service</option>
-</select>
+                    </div>
 
-<label>Streaming TV</label>
+                    <div class="card">
 
-<select id="StreamingTV">
-<option>Yes</option>
-<option>No</option>
-<option>No internet service</option>
-</select>
+                        <h2>
+                            <i class="fa-solid fa-credit-card"></i>
+                            Billing Information
+                        </h2>
 
-<label>Streaming Movies</label>
+                        <label>Contract</label>
+                        <select id="Contract">
+                            <option>Month-to-month</option>
+                            <option>One year</option>
+                            <option>Two year</option>
+                        </select>
 
-<select id="StreamingMovies">
-<option>Yes</option>
-<option>No</option>
-<option>No internet service</option>
-</select>
+                        <label>Paperless Billing</label>
+                        <select id="PaperlessBilling">
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
 
-<label>Contract</label>
+                        <label>Payment Method</label>
+                        <select id="PaymentMethod">
+                            <option>Electronic check</option>
+                            <option>Mailed check</option>
+                            <option>Bank transfer (automatic)</option>
+                            <option>Credit card (automatic)</option>
+                        </select>
 
-<select id="Contract">
-<option>Month-to-month</option>
-<option>One year</option>
-<option>Two year</option>
-</select>
+                        <label>Monthly Charges ($)</label>
+                        <input type="number" step="0.01" id="MonthlyCharges">
 
-<label>Paperless Billing</label>
+                        <label>Total Charges ($)</label>
+                        <input type="number" step="0.01" id="TotalCharges">
 
-<select id="PaperlessBilling">
-<option>Yes</option>
-<option>No</option>
-</select>
+                    </div>
 
-<label>Payment Method</label>
+                    <button type="submit" class="predict-btn">
 
-<select id="PaymentMethod">
-<option>Electronic check</option>
-<option>Mailed check</option>
-<option>Bank transfer (automatic)</option>
-<option>Credit card (automatic)</option>
-</select>
+                        <i class="fa-solid fa-robot"></i>
 
-<label>Monthly Charges</label>
+                        Predict Churn
 
-<input type="number" step="0.01" id="MonthlyCharges">
+                    </button>
 
-<label>Total Charges</label>
+                </form>
 
-<input type="number" step="0.01" id="TotalCharges">
+                <div class="prediction-card" id="predictionCard">
 
-<button type="submit">
+                    <h2>Prediction</h2>
 
-Predict
+                    <p id="result"></p>
 
-</button>
+                </div>
 
-</form>
+            </div>
 
-<h2 id="result"></h2>
+            <aside class="sidebar">
 
-</div>
+                <div class="card model-card">
 
-<script src="{{ url_for('static', filename='script.js') }}"></script>
+                    <h2>
+
+                        <i class="fa-solid fa-microchip"></i>
+
+                        Model Information
+
+                    </h2>
+
+                    <div class="info-row">
+
+                        <span>Algorithm</span>
+
+                        <strong>Random Forest Classifier</strong>
+
+                    </div>
+
+                    <div class="info-row">
+
+                        <span>Accuracy</span>
+
+                        <strong>94.66%</strong>
+
+                    </div>
+
+                    <div class="info-row">
+
+                        <span>Dataset</span>
+
+                        <strong>Telecom Customer Churn</strong>
+
+                    </div>
+
+                    <div class="info-row">
+
+                        <span>Features</span>
+
+                        <strong>19</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        About
+
+                    </h2>
+
+                    <p>
+                        This application predicts whether a telecom customer is
+                        likely to discontinue their subscription based on
+                        demographic information, subscribed services, and
+                        billing details.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>
+
 </html>
